@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro de Evento{% endblock %}
+
+{% block content %}
+{% if object %}
+<h2 class="my-4"><i class="fa-solid fa-pen-to-square text-primary mx-2"></i> Editar "{{ object }}"</h2>
+{% else %}
+<h2 class="my-4">Registro de Evento</h2>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit" class="btn btn-primary">Registrar</button>
+    <a href="{% url 'lista_eventos' %}" class="btn btn-danger">Cancelar</a>
+</form>
+{% endblock %}
